@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐸 FrogSwamp - a Clusterfrog</title>
+    <meta name="description" content="A chaotic, mutation-driven frog collecting and battling game">
+    <meta name="keywords" content="game, frogs, mutations, collection, browser game">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐸</text></svg>">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1>🐸 FrogSwamp - a Clusterfrog</h1>
+            <div class="resource-bar">
+                <div class="resource">
+                    <span class="icon">💰</span>
+                    <span id="clusterbucks">0</span> Clusterbucks
+                </div>
+                <div class="resource">
+                    <span class="icon">🏠</span>
+                    <span id="swamp-capacity">5/10</span> Swamp
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Hatchery Section -->
+            <section class="hatchery">
+                <h2>🥚 Hatchery</h2>
+                <div class="egg-slots" id="egg-slots">
+                    <!-- Egg slots will be generated here -->
+                </div>
+                <div class="hatchery-controls">
+                    <button id="buy-egg-btn" class="btn primary">Buy Egg (10 💰)</button>
+                    <select id="egg-type-select">
+                        <option value="common">Common Egg</option>
+                        <option value="rare">Rare Egg (50 💰)</option>
+                        <option value="epic">Epic Egg (200 💰)</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Swamp Section -->
+            <section class="swamp">
+                <h2>🌿 Your Swamp</h2>
+                <div class="frog-grid" id="frog-grid">
+                    <!-- Frogs will be displayed here -->
+                </div>
+                <div class="swamp-controls">
+                    <button id="breed-btn" class="btn secondary">🧬 Breed Selected</button>
+                    <button id="sacrifice-btn" class="btn danger">🕳️ Sacrifice to Hole</button>
+                    <button id="soup-btn" class="btn special">🍲 Make Soup</button>
+                </div>
+            </section>
+
+            <!-- The Hole -->
+            <section class="hole-section">
+                <h2>🕳️ The Hole</h2>
+                <div class="hole" id="the-hole">
+                    <div class="hole-inner">
+                        <p>Drop frogs here to trigger cursed events...</p>
+                        <div id="hole-results"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Soup Pot -->
+            <section class="soup-section">
+                <h2>🍲 Frog Soup</h2>
+                <div class="soup-pot" id="soup-pot">
+                    <div class="pot-contents" id="pot-contents">
+                        <p>Add 3-5 frogs to create chaotic hybrid frogs!</p>
+                    </div>
+                    <button id="cook-soup-btn" class="btn special" disabled>Cook Soup</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Frog Sets -->
+            <section class="frog-sets">
+                <h3>🧺 Frog Sets</h3>
+                <div id="sets-list">
+                    <!-- Sets will be populated here -->
+                </div>
+            </section>
+
+            <!-- Charms -->
+            <section class="charms">
+                <h3>🪄 Charms</h3>
+                <div id="charms-inventory">
+                    <!-- Charms will be displayed here -->
+                </div>
+            </section>
+
+            <!-- Battle Arena -->
+            <section class="battle-arena">
+                <h3>⚔️ Frog-offs</h3>
+                <div id="battle-queue">
+                    <p>No battles in progress</p>
+                </div>
+                <button id="start-battle-btn" class="btn primary">Start Frog-off</button>
+            </section>
+        </aside>
+
+        <!-- Modals -->
+        <div id="frog-details-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Frog Details</h3>
+                <div id="frog-details">
+                    <!-- Frog details will be shown here -->
+                </div>
+            </div>
+        </div>
+
+        <div id="breeding-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>🧬 Breeding Lab</h3>
+                <div id="breeding-interface">
+                    <!-- Breeding interface will be shown here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Log -->
+        <div class="game-log">
+            <h4>Game Log</h4>
+            <div id="log-messages"></div>
+        </div>
+    </div>
+
+    <script src="js/mutations.js"></script>
+    <script src="js/frog.js"></script>
+    <script src="js/breeding.js"></script>
+    <script src="js/soup.js"></script>
+    <script src="js/battles.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    
+    <script>
+        // Register service worker for offline play
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>

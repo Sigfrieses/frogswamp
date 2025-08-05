@@ -1,0 +1,30 @@
+{
+  "name": "frogswamp-clusterfrog",
+  "version": "1.0.0",
+  "description": "A chaotic, mutation-driven frog collecting and battling game",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000"
+  },
+  "keywords": [
+    "game",
+    "frogs",
+    "mutations",
+    "collection",
+    "browser-game",
+    "javascript",
+    "html5"
+  ],
+  "author": "FrogSwamp Developer",
+  "license": "MIT",
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "."
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}
