@@ -1,5 +1,7 @@
 # 🐸 FrogSwamp - a Clusterfrog
 
+**[🎮 Play the Game Live!](https://Sigfrieses.github.io/frogswamp/)**
+
 A chaotic, mutation-driven frog collecting and battling game built with HTML5, CSS3, and vanilla JavaScript.
 
 ## 🎮 Game Features
